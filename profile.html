@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Профіль | FORZe</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.profile-container{
+
+max-width:700px;
+
+margin:60px auto;
+
+background:#0d0d0d;
+
+padding:40px;
+
+border-radius:30px;
+
+border:1px solid rgba(255,255,255,0.1);
+
+}
+
+.profile-title{
+
+font-size:50px;
+
+margin-bottom:30px;
+
+text-align:center;
+
+}
+
+.input-group{
+
+margin-bottom:25px;
+
+}
+
+.input-group label{
+
+display:block;
+
+margin-bottom:10px;
+
+opacity:0.7;
+
+}
+
+.input-group input{
+
+width:100%;
+
+padding:15px;
+
+background:#111;
+
+border:none;
+
+border-radius:14px;
+
+color:white;
+
+font-size:16px;
+
+outline:none;
+
+border:1px solid rgba(255,255,255,0.1);
+
+}
+
+.input-group input:focus{
+
+border:1px solid white;
+
+}
+
+.save-btn{
+
+width:100%;
+
+margin-top:20px;
+
+}
+
+.saved{
+
+margin-top:20px;
+
+text-align:center;
+
+color:#999;
+
+display:none;
+
+}
+
+.avatar{
+
+width:120px;
+
+height:120px;
+
+border-radius:50%;
+
+background:#1a1a1a;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:50px;
+
+margin:0 auto 30px;
+
+border:2px solid rgba(255,255,255,0.1);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+FOR<span>Ze</span>
+</div>
+
+<nav>
+
+<a href="index.html">Головна</a>
+
+<a href="catalog.html">Каталог</a>
+
+<a href="sales.html">Акції</a>
+
+</nav>
+
+</header>
+
+<div class="profile-container">
+
+<div class="avatar">
+👤
+</div>
+
+<h1 class="profile-title">
+ПРОФІЛЬ
+</h1>
+
+<div class="input-group">
+
+<label>
+Нікнейм
+</label>
+
+<input type="text" id="nickname" placeholder="Введіть нікнейм">
+
+</div>
+
+<div class="input-group">
+
+<label>
+Email
+</label>
+
+<input type="email" id="email" placeholder="Введіть email">
+
+</div>
+
+<div class="input-group">
+
+<label>
+Телефон
+</label>
+
+<input type="text" id="phone" placeholder="Введіть номер">
+
+</div>
+
+<div class="input-group">
+
+<label>
+Місто
+</label>
+
+<input type="text" id="city" placeholder="Ваше місто">
+
+</div>
+
+<button class="save-btn" onclick="saveProfile()">
+
+Зберегти профіль
+
+</button>
+
+<div class="saved" id="savedText">
+
+✅ Дані збережено локально
+
+</div>
+
+</div>
+
+<script>
+
+window.onload = function(){
+
+document.getElementById("nickname").value =
+localStorage.getItem("nickname") || "";
+
+document.getElementById("email").value =
+localStorage.getItem("email") || "";
+
+document.getElementById("phone").value =
+localStorage.getItem("phone") || "";
+
+document.getElementById("city").value =
+localStorage.getItem("city") || "";
+
+}
+
+function saveProfile(){
+
+localStorage.setItem(
+"nickname",
+document.getElementById("nickname").value
+);
+
+localStorage.setItem(
+"email",
+document.getElementById("email").value
+);
+
+localStorage.setItem(
+"phone",
+document.getElementById("phone").value
+);
+
+localStorage.setItem(
+"city",
+document.getElementById("city").value
+);
+
+document.getElementById("savedText").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
